@@ -9,16 +9,29 @@ def apple():
     return "apple", "it's very good apple", 100, 10
 
 @pytest.fixture(autouse=True)
+def banana():
+    return "banana", "it's very good banana", 100, 10
+
+@pytest.fixture(autouse=True)
 def category_fruits():
     return "fruits", "Здесь находятся товары которые фрукты", None
 
-def test_Product(apple):
-    product = Product(*apple)
+def test_Product(apple, banana):
+    product1 = Product(*apple)
+    product2 = Product(*banana)
 
-    assert product.name == "apple"
-    assert product.description == "it's very good apple"
-    assert product.price == 100
-    assert product.quantity == 10
+    assert product1.name == "apple"
+    assert product2.name == "banana"
+
+    assert product1.description == "it's very good apple"
+    assert product2.description == "it's very good banana"
+
+    assert product1.price == 100
+    assert product2.price == 100
+
+    assert product1.quantity == 10
+    assert product2.quantity == 10
+
 
 def test_Category(category_fruits, apple):
     category = Category(*category_fruits)
@@ -29,14 +42,16 @@ def test_Category(category_fruits, apple):
     assert Category.categories_count == 1
     assert category.product_count == 0
 
-# def test_add_Product(apple):
-#     dd
+
+
+
+# def test_Category_in_json_file(test_json_file_products):
+#     file = financier_operation(test_json_file_products)
+#     category = Category(*file)
+#     assert category.name == "Смартфоны"
+#     assert category.description == "Смартфоны, как средство не только коммуникации, но и получение дополнительных функций для удобства жизни"
 
 
 
 
-# def test_Add_Category(category_fruits, apple):
-#     product_apple = Product(*apple)
-#     category = Category(*category_fruits)
-#     category.products = product_apple.name
-#     assert category.name == "fruits"
+
