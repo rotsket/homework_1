@@ -30,6 +30,11 @@ class Product:
         else:
             self.__price = value
 
+    def __str__(self):
+        return f"{self.name}, {self.price}руб . Остаток: {self.quantity}шт"
+
+    def __add__(self, other):
+        return self.price * self.quantity + other.price * other.quantity
 
 class Category:
     name: str
@@ -57,3 +62,6 @@ class Category:
         for product in self.__products:
             product_str += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
         return product_str
+
+    def __str__(self):
+        return f"{self.name}, {self.description}, {self.products}"
