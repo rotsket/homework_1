@@ -32,6 +32,8 @@ def test_Product(apple, banana):
     assert product1.quantity == 10
     assert product2.quantity == 10
 
+    assert product1 + product2 == 2000 # __add__
+    assert str(product1) == 'apple, 100руб . Остаток: 10шт' #__str__
 
 def test_Category(category_fruits, apple):
     category = Category(*category_fruits)
@@ -39,10 +41,11 @@ def test_Category(category_fruits, apple):
     assert category.name == "fruits"
     assert category.description == "Здесь находятся товары которые фрукты"
     assert category.products == []
-    assert Category.categories_count == 1
+
+    assert category.categories_count == 1
     assert category.product_count == 0
 
-
+    assert str(category) == 'fruits, Здесь находятся товары которые фрукты, []'
 
 
 # def test_Category_in_json_file(test_json_file_products):
