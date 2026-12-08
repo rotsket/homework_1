@@ -224,7 +224,7 @@ def counter_operations(processed_file, data:list[dict], categories:str, mode: bo
 
 if __name__ == "__main__":
     path = "../data/operations.json"
-    result2 = transaction_to_currency()
+    result2 = financier_operation()
     print(result2)
 
 

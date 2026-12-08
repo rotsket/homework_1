@@ -64,4 +64,4 @@ class Category:
         return product_str
 
     def __str__(self):
-        return f"{self.name}, {self.description}, {self.products}"
+        return f"{self.name}, количество {self.products}: {self.product_count}"

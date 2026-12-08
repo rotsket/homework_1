@@ -45,7 +45,7 @@ def test_Category(category_fruits, apple):
     assert category.categories_count == 1
     assert category.product_count == 0
 
-    assert str(category) == 'fruits, Здесь находятся товары которые фрукты, []'
+    assert str(category) == 'fruits, количество []: 0'
 
 
 # def test_Category_in_json_file(test_json_file_products):
