@@ -2,6 +2,7 @@ import pytest
 import csv
 import pandas as pd
 
+
 @pytest.fixture
 def card_number():
     return tuple(["4213470010295816"])
@@ -109,18 +110,67 @@ def test_csv_file(tmp_path_factory):
 
     return file_path
 
-@pytest.fixture(scope="session")
-def test_xlsx_file(tmp_path_factory):
-    tmp_dir = tmp_path_factory.mktemp("xlsx_data")
-    file_path = tmp_dir / 'test_data.xlsx'
 
-    rows = [['id', 'status', 'date', 'amount'],  # Заменил 'age' на 'status', судя по значениям EXECUTED
-            ['650703', 'EXECUTED', '2023-09-05T11:30:32Z', '16210'],
-            ['3598919', 'EXECUTED', '2020-12-06T23:00:58Z', '29740'],
-            ['593027', 'CANCELED', '2023-07-22T05:02:01Z', '30368']]
+@pytest.fixture
+def test_xlsx_file(tmp_path):
+    file_path = tmp_path / "test_data.xlsx"
 
-    df = pd.DataFrame(rows[1:], columns=rows[0])
-    # Записываем в настоящий Excel-формат
-    df.to_excel(file_path, index=False)
+    data = [
+        {"id": 650703, "status": "EXECUTED", "date": "2023-09-05T11:30:32Z", "amount": 16210},
+        {"id": 3598919, "status": "EXECUTED", "date": "2020-12-06T23:00:58Z", "amount": 29740},
+        {"id": 593027, "status": "CANCELED", "date": "2023-07-22T05:02:01Z", "amount": 30368},
+    ]
+
+    df = pd.DataFrame(data)
+    df.to_excel(file_path, index=False, engine="openpyxl")
+
+    return file_path
+
+
+@pytest.fixture
+def test_json_file_products(tmp_path_factory):
+    data = [
+        {
+            "name": "Смартфоны",
+            "description": "Смартфоны, как средство не только коммуникации, но и получение дополнительных функций для удобства жизни",
+            "products": [
+                {
+                    "name": "Samsung Galaxy C23 Ultra",
+                    "description": "256GB, Серый цвет, 200MP камера",
+                    "price": 180000.0,
+                    "quantity": 5
+                },
+                {
+                    "name": "Iphone 15",
+                    "description": "512GB, Gray space",
+                    "price": 210000.0,
+                    "quantity": 8
+                },
+                {
+                    "name": "Xiaomi Redmi Note 11",
+                    "description": "1024GB, Синий",
+                    "price": 31000.0,
+                    "quantity": 14
+                }
+            ]
+        },
+        {
+            "name": "Телевизоры",
+            "description": "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
+            "products": [
+                {
+                    "name": "55\" QLED 4K",
+                    "description": "Фоновая подсветка",
+                    "price": 123000.0,
+                    "quantity": 7
+                }
+            ]
+        }
+    ]
+
+    file_path = tmp_path_factory.mktemp("products_data")
+    with open(file_path, 'w', encoding="utf-8") as file:
+        import json
+        json.dump(data, file, ensure_ascii=False, indent=2)
 
     return file_path

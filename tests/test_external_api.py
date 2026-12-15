@@ -16,10 +16,12 @@ def test_financier_operation_with_xlsx(test_xlsx_file):
     result = src.external_api.financier_operation()
 
     # Проверяем, что эксель прочитался и распарсился в словарь по ID
-    assert isinstance(result, dict)
-    assert 3598919 in result
-    assert result[3598919]['status'] == 'EXECUTED'
-    assert result[593027]['amount'] == 30368
+    assert isinstance(result, list)
+    assert len(result) == 3
+    assert result[1]["id"] == 3598919
+    assert result[1]["status"] == "EXECUTED"
+    assert result[2]["amount"] == 30368
+
 
 def test_financier_operation_with_csv(test_csv_file):
     # Подменяем глобальный путь на новый временный .xlsx файл
@@ -29,7 +31,8 @@ def test_financier_operation_with_csv(test_csv_file):
     result = src.external_api.financier_operation()
 
     # Проверяем, что эксель прочитался и распарсился в словарь по ID
-    assert isinstance(result, dict)
-    assert 3598919 in result
-    assert result[3598919]['status'] == 'EXECUTED'
-    assert result[593027]['amount'] == 30368
+    assert isinstance(result, list)
+    assert len(result) == 3
+    assert result[1]["id"] == 3598919
+    assert result[1]["status"] == "EXECUTED"
+    assert result[2]["amount"] == 30368
