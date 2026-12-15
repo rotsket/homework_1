@@ -1,7 +1,9 @@
 from typing import Union
 
 import pytest
-from src.Class_Marketplace import Product, Category
+from pandas.core.indexes import category
+
+from src.Class_Marketplace import Product, Category, Smartphone
 from src.external_api import financier_operation
 
 @pytest.fixture(autouse=True)
@@ -15,6 +17,13 @@ def banana():
 @pytest.fixture(autouse=True)
 def category_fruits():
     return "fruits", "Здесь находятся товары которые фрукты", None
+
+
+class NotAProduct:
+    def __init__(self, name, price, quantity):
+        self.name = name
+        self.price = price
+        self.quantity = quantity
 
 def test_Product(apple, banana):
     product1 = Product(*apple)
@@ -45,7 +54,26 @@ def test_Category(category_fruits, apple):
     assert category.categories_count == 1
     assert category.product_count == 0
 
-    assert str(category) == 'fruits, количество []: 0'
+
+    assert str(category) == 'fruits, количество продуктов: 0 шт.'
+
+    with pytest.raises(TypeError):
+        invalid_class = NotAProduct("не товар", 100, 10)
+        category.add_product("не товар")
+        category.add_product(invalid_class)
+
+def Test_Product_subclass():
+    smartphone1 = Smartphone("Samsung Galaxy S23 Ultra", "256GB, Серый цвет, 200MP камера", 180000.0, 5, 95.5,
+                             "S23 Ultra", 256, "Серый")
+
+    assert smartphone1.name == "Samsung Galaxy S23 Ultra"
+    assert smartphone1.description == "Samsung Galaxy S23 Ultra"
+    assert smartphone1.price == 100
+    assert smartphone1.quantity == 10
+    assert smartphone1.efficiency == 95.5
+    assert smartphone1.model == "S23 Ultra"
+    assert smartphone1.memory == 256
+    assert smartphone1.color == "Серый"
 
 
 # def test_Category_in_json_file(test_json_file_products):

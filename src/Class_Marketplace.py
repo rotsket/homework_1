@@ -34,7 +34,10 @@ class Product:
         return f"{self.name}, {self.price}руб . Остаток: {self.quantity}шт"
 
     def __add__(self, other):
-        return self.price * self.quantity + other.price * other.quantity
+        if type(other) is not type(self):
+            raise TypeError
+        else:
+            return self.price * self.quantity + other.price * other.quantity
 
 class Smartphone(Product):
     efficiency: float
@@ -76,8 +79,11 @@ class Category:
         Category.product_count += len(self.__products) if self.__products else 0
 
     def add_product(self, product):
-        self.__products.append(product)
-        Category.product_count += 1
+        if isinstance(product, Product):
+            self.__products.append(product)
+            Category.product_count += 1
+        else:
+            raise TypeError
 
     @property
     def products(self):

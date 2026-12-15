@@ -2,7 +2,7 @@ import time
 from pprint import pprint
 
 import src
-from src.Class_Marketplace import Product, Category
+from src.Class_Marketplace import Product, Category, Smartphone, LawnGrass
 from src.generators import transaction_descriptions
 from src.processing import filter_by_state, sort_by_date
 from src.external_api import financier_operation, find_object, counter_operations, transaction_to_currency
